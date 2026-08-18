@@ -1,64 +1,114 @@
 # Black-Scholes Pricing Model
 
-Interaktiv Streamlit-app for prising av europeiske opsjoner med
-Black-Scholes-modellen. Beregner call- og put-priser, viser grekere
-(Delta, Gamma, Vega, Theta, Rho), og visualiserer prissensitivitet
-med interaktive heatmaps over spotpris og volatilitet.
+Dette prosjektet er en interaktiv Streamlit-app for prising av europeiske opsjoner ved hjelp av Black-Scholes-modellen.
+
+Appen lar deg beregne priser for både call- og put-opsjoner basert på blant annet aksjekurs, strike, volatilitet, risikofri rente og tid til forfall. I tillegg kan du se de viktigste «greekene» og undersøke hvordan opsjonsprisen påvirkes når ulike parametere endres.
 
 ## Funksjoner
 
-- Live beregning av call/put-priser basert på brukerdefinerte parametere
-- Grekere: Delta, Gamma, Vega, Theta, Rho
-- Interaktive heatmaps som viser hvordan opsjonsprisen endres med spotpris og volatilitet
-- Testet med pytest, kjørt automatisk via GitHub Actions
+* Beregning av call- og put-priser
+* Beregning av Delta, Gamma, Vega, Theta og Rho
+* Heatmaps for å se hvordan opsjonsprisen varierer med spotpris og volatilitet
+* Enkelt grensesnitt laget med Streamlit
+* Tester skrevet med pytest
+* Automatiske tester gjennom GitHub Actions
 
 ## Kom i gang lokalt
 
+Klone repositoryet og gå inn i prosjektmappen:
+
 ```bash
-git clone <ditt-repo-url>
-cd blackscholes
+git clone https://github.com/audun-l/Black-Scholes-pricing-model.git
+cd Black-Scholes-pricing-model
+```
+
+Installer nødvendige pakker:
+
+```bash
 pip install -r requirements.txt
+```
+
+Start Streamlit-appen:
+
+```bash
 streamlit run app.py
 ```
 
-Appen åpnes på `http://localhost:8501`.
+Appen åpnes deretter lokalt i nettleseren: https://audun-l-black-scholes-pricing-model.streamlit.app/.
 
 ## Kjøre tester
+
+Testene kan kjøres med pytest:
 
 ```bash
 pytest tests/ -v
 ```
 
-## Deploy gratis på Streamlit Community Cloud
+GitHub Actions kjører også testene automatisk når ny kode pushes til repositoryet.
 
-1. Push koden til et offentlig GitHub-repo
-2. Gå til [share.streamlit.io](https://share.streamlit.io) og logg inn med GitHub
-3. Velg repoet, sett `app.py` som hovedfil, og klikk Deploy
-4. Appen blir liggende på `dittnavn.streamlit.app`, gratis for offentlige apper
+## Streamlit
+
+Appen er deployet med Streamlit Community Cloud og kan åpnes direkte i nettleseren.
 
 ## Prosjektstruktur
 
-```
-blackscholes/
-├── app.py                  # Streamlit UI
-├── black_scholes.py        # Kjernelogikk for prising (ingen UI-avhengighet)
-├── requirements.txt
+```text
+Black-Scholes-pricing-model/
+├── app.py                  # Streamlit-applikasjonen
+├── black_scholes.py        # Beregninger og Black-Scholes-modellen
+├── requirements.txt        # Python-avhengigheter
 ├── tests/
 │   └── test_black_scholes.py
-└── .github/workflows/
-    └── tests.yml           # CI: kjører testene på hver push/PR
+├── .github/
+│   └── workflows/
+│       └── tests.yml       # Automatiske tester med GitHub Actions
+├── .gitignore
+└── README.md
 ```
 
 ## Matematikk
 
-Black-Scholes-formelen for en europeisk call-opsjon:
+Black-Scholes-modellen brukes til å beregne teoretisk verdi på europeiske call- og put-opsjoner.
 
-C = S·N(d1) − K·e^(−r·t)·N(d2)
+For en europeisk call-opsjon er prisen:
 
-der:
+$$
+C = S N(d_1) - K e^{-rt} N(d_2)
+$$
 
-d1 = [ln(S/K) + (r + σ²/2)·t] / (σ·√t)
-d2 = d1 − σ·√t
+For en europeisk put-opsjon:
 
-- S = spotpris, K = strike, r = risikofri rente, t = tid til forfall (år), σ = volatilitet
-- N(x) = kumulativ fordelingsfunksjon for normalfordelingen
+$$
+P = K e^{-rt} N(-d_2) - S N(-d_1)
+$$
+
+der
+
+$$
+d_1 =
+\frac{
+\ln\left(\frac{S}{K}\right)
++
+\left(r + \frac{\sigma^2}{2}\right)t
+}{
+\sigma\sqrt{t}
+}
+$$
+
+og
+
+$$
+d_2 = d_1 - \sigma\sqrt{t}
+$$
+
+Parameterne er:
+
+* $S$ = dagens pris på det underliggende aktivet
+* $K$ = strike-pris
+* $r$ = risikofri rente
+* $t$ = tid til forfall, målt i år
+* $\sigma$ = volatilitet
+* $N(x)$ = kumulativ fordelingsfunksjon for standard normalfordelingen
+
+Modellen forutsetter blant annet konstant volatilitet og risikofri rente, og at opsjonen er europeisk, altså at den kun kan utøves ved forfall.
+
