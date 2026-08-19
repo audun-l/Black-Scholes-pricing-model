@@ -13,58 +13,8 @@ Appen lar deg beregne priser for både call- og put-opsjoner basert på blant an
 * Tester skrevet med pytest
 * Automatiske tester gjennom GitHub Actions
 
-## Kom i gang lokalt
-
-Klone repositoryet og gå inn i prosjektmappen:
-
-```bash
-git clone https://github.com/audun-l/Black-Scholes-pricing-model.git
-cd Black-Scholes-pricing-model
-```
-
-Installer nødvendige pakker:
-
-```bash
-pip install -r requirements.txt
-```
-
-Start Streamlit-appen:
-
-```bash
-streamlit run app.py
-```
-
 Appen åpnes deretter lokalt i nettleseren: https://audun-l-black-scholes-pricing-model.streamlit.app/.
 
-## Kjøre tester
-
-Testene kan kjøres med pytest:
-
-```bash
-pytest tests/ -v
-```
-
-GitHub Actions kjører også testene automatisk når ny kode pushes til repositoryet.
-
-## Streamlit
-
-Appen er deployet med Streamlit Community Cloud og kan åpnes direkte i nettleseren.
-
-## Prosjektstruktur
-
-```text
-Black-Scholes-pricing-model/
-├── app.py                  # Streamlit-applikasjonen
-├── black_scholes.py        # Beregninger og Black-Scholes-modellen
-├── requirements.txt        # Python-avhengigheter
-├── tests/
-│   └── test_black_scholes.py
-├── .github/
-│   └── workflows/
-│       └── tests.yml       # Automatiske tester med GitHub Actions
-├── .gitignore
-└── README.md
-```
 
 ## Matematikk
 
