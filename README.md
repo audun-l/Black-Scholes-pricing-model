@@ -13,7 +13,7 @@ Appen lar deg beregne priser for både call- og put-opsjoner basert på blant an
 * Tester skrevet med pytest
 * Automatiske tester gjennom GitHub Actions
 
-Appen åpnes deretter lokalt i nettleseren: https://audun-l-black-scholes-pricing-model.streamlit.app/.
+Appen kan åpnes lokalt i nettleseren: https://audun-l-black-scholes-pricing-model.streamlit.app/.
 
 
 ## Matematikk
